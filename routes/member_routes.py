@@ -49,9 +49,8 @@ def add_member():
         }
         ), 201
 
-# NEEDS TESTING
 @member_bp.route('/members/<int:id>', methods=['PUT'])
-def update_member():
+def update_member(id):
     member = Member.query.get_or_404(id)
     
     data = request.get_json()
@@ -73,10 +72,9 @@ def update_member():
             }
         }
     ), 200
-    
-# NEEDS TESTING
+
 @member_bp.route('/members/<int:id>', methods=['DELETE'])
-def delete_member():
+def delete_member(id):
     member = Member.query.get_or_404(id)
     
     data = request.get_json()
@@ -90,4 +88,18 @@ def delete_member():
             "message": "User deleted"
         }
     ), 200
-    
+
+@member_bp.route('/members/<int:id>', methods=['GET'])
+def get_user_by_id(id):
+    member = Member.query.get_or_404(id)
+
+    return jsonify(
+        {
+            "message": "User found",
+            "user": {
+                "id": member.id,
+                "first_name": member.first_name,
+                "last_name": member.last_name
+            }
+        }
+    )

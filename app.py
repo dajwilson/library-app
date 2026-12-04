@@ -2,6 +2,7 @@ from flask import Flask
 from extensions import db
 import models
 from routes.member_routes import member_bp
+from routes.book_routes import book_bp
 
 app = Flask(__name__)
 
@@ -15,6 +16,7 @@ with app.app_context():
     
 # Registering routes
 app.register_blueprint(member_bp)
+app.register_blueprint(book_bp)
 
 if __name__ == "__main__":
     app.run(debug=True)
